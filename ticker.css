@@ -1,0 +1,338 @@
+/* ── DSE Ticker Bar ── */
+#dse-ticker-root {
+  all: initial;
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  font-family: 'Courier New', Courier, monospace;
+  pointer-events: auto;
+}
+
+#dse-ticker-root.dse-top {
+  top: 0;
+}
+
+#dse-ticker-root.dse-bottom {
+  bottom: 0;
+}
+
+#dse-ticker-bar {
+  all: initial;
+  display: flex;
+  align-items: center;
+  background: #0a0f1e;
+  border-top: 1px solid #1e3a5f;
+  border-bottom: 1px solid #1e3a5f;
+  height: 32px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+#dse-ticker-root.dse-top #dse-ticker-bar {
+  border-top: 2px solid #00d4ff;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+#dse-ticker-root.dse-bottom #dse-ticker-bar {
+  border-bottom: 2px solid #00d4ff;
+  border-top: 1px solid #1e3a5f;
+}
+
+#dse-ticker-label {
+  all: initial;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #00d4ff;
+  color: #0a0f1e;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 10px;
+  height: 100%;
+  white-space: nowrap;
+  flex-shrink: 0;
+  z-index: 2;
+  text-transform: uppercase;
+}
+
+#dse-ticker-label .dse-dot {
+  all: initial;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #0a0f1e;
+  border-radius: 50%;
+  animation: dse-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dse-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+#dse-ticker-scroll-wrap {
+  all: initial;
+  display: block;
+  overflow: hidden;
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+
+#dse-ticker-pinned {
+  all: initial;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  height: 100%;
+  max-width: 45vw;
+  overflow: hidden;
+  border-right: 1px solid #1e3a5f;
+  background: #0a1324;
+  flex-shrink: 0;
+}
+
+#dse-ticker-pinned:empty {
+  display: none;
+}
+
+.dse-pinned-item {
+  all: initial;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  height: 22px;
+  border: 1px solid #1e3a5f;
+  border-radius: 3px;
+  background: #09101d;
+}
+
+#dse-ticker-track {
+  all: initial;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  white-space: nowrap;
+  will-change: transform;
+  animation: dse-scroll linear infinite;
+}
+
+@keyframes dse-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+#dse-ticker-track.dse-paused {
+  animation-play-state: paused;
+}
+
+.dse-stock-item {
+  all: initial;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  height: 32px;
+  border-right: 1px solid #1e3a5f;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+.dse-stock-item:hover {
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.dse-stock-symbol {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e8f4f8;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.dse-stock-price {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  color: #a0c4d8;
+  white-space: nowrap;
+}
+
+.dse-stock-change {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.dse-stock-change.dse-up {
+  color: #00ff9d;
+  background: rgba(0, 255, 157, 0.1);
+}
+
+.dse-stock-change.dse-down {
+  color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.1);
+}
+
+.dse-stock-change.dse-flat {
+  color: #8899aa;
+  background: rgba(136, 153, 170, 0.1);
+}
+
+#dse-ticker-close {
+  all: initial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #8899aa;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: monospace;
+  transition: color 0.15s;
+  margin-right: 2px;
+}
+
+#dse-ticker-close:hover {
+  color: #ff4d6d;
+}
+
+/* Tooltip */
+.dse-tooltip {
+  all: initial;
+  display: none;
+  position: fixed;
+  background: #0d1b2e;
+  border: 1px solid #00d4ff;
+  border-radius: 4px;
+  padding: 10px 14px;
+  z-index: 2147483648;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  min-width: 320px;
+  max-width: 360px;
+}
+
+.dse-tooltip.dse-visible {
+  display: block;
+}
+
+.dse-tooltip-symbol {
+  all: initial;
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00d4ff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.dse-tooltip-row {
+  all: initial;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.dse-tooltip-label {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  color: #8899aa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dse-tooltip-value {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  color: #e8f4f8;
+  font-weight: 600;
+}
+
+.dse-orderbook-wrap {
+  all: initial;
+  display: block;
+  margin-top: 8px;
+  border-top: 1px solid #1e3a5f;
+  padding-top: 8px;
+}
+
+.dse-orderbook-title {
+  all: initial;
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  color: #00d4ff;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.dse-ob-head {
+  all: initial;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dse-ob-head span {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  color: #a8c4d8;
+}
+
+.dse-ob-grid {
+  all: initial;
+  display: block;
+}
+
+.dse-ob-row {
+  all: initial;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.dse-ob-row span {
+  all: initial;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  color: #d8e8f1;
+}
+
+.dse-ob-title span {
+  color: #6fa3c2;
+  text-transform: uppercase;
+}
+
+.dse-ob-empty {
+  all: initial;
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  color: #8aa0b4;
+}
